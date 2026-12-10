@@ -18,8 +18,8 @@ export default function Page() {
             <h1 className="h-h2">Negocio, creatividad y tecnología bajo una misma lógica.</h1>
           </div>
           <div className="company-intro-aside">
-            <p className="h-lead">Unimos estrategia comercial, marketing, ingeniería y automatización para diseñar soluciones digitales orientadas a problemas concretos.</p>
-            <p>Además de servicios para empresas, desarrollamos productos propios que se presentan según su etapa real de evolución.</p>
+            <p className="h-lead">Somos una empresa de tecnología y creatividad que une marketing, desarrollo de software e inteligencia artificial para impulsar nuevas oportunidades.</p>
+            <p>Trabajamos con empresas que buscan crecer y construimos tecnología propia para nuevos mercados.</p>
             <Link href="/soluciones" className="text-link">Conoce nuestros servicios <span aria-hidden="true">→</span></Link>
           </div>
         </div>
@@ -32,22 +32,22 @@ export default function Page() {
           <div className="section-head">
             <div>
               <p className="h-eyebrow">TRABAJO Y CRITERIO</p>
-              <h2 className="h-h3">De la intención al trabajo comprobable.</h2>
+              <h2 className="h-h3">De la idea a la solución.</h2>
             </div>
-            <p className="h-copy">Un proceso definido, sin prometer resultados que todavía no se hayan medido.</p>
+            <p className="h-copy">Cada proyecto comienza con tus objetivos y se desarrolla con una estrategia clara.</p>
           </div>
           <div className="route-grid company-method-grid">
             <article className="route-card">
               <span className="company-method-number">01 / MÉTODO</span>
-              <h3>Cómo trabajamos</h3>
-              <p>Objetivo → diseño → construcción → evidencia → evolución.</p>
-              <p>Definimos un problema y sus criterios de éxito antes de recomendar herramientas.</p>
+              <h3>Nuestra forma de trabajar</h3>
+              <p>Escuchamos, proponemos, diseñamos, construimos y mejoramos contigo.</p>
+              <p>Elegimos las herramientas adecuadas para cada necesidad, sin soluciones innecesarias.</p>
             </article>
             <article className="route-card">
               <span className="company-method-number">02 / COMPROMISO</span>
-              <h3>Qué no hacemos</h3>
-              <p>No presentamos proyectos en desarrollo como productos disponibles, ni cifras sin una fuente comprobable.</p>
-              <p>Cada alcance requiere claridad sobre responsables, entrega y validación.</p>
+              <h3>Lo que nos distingue</h3>
+              <p>Conectamos creatividad, estrategia y desarrollo en un mismo proceso.</p>
+              <p>Desde el primer contacto tendrás claridad sobre el alcance y los próximos pasos.</p>
             </article>
           </div>
           <div className="company-method-cta">

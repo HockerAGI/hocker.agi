@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { APPS, type AppItem } from "@/lib/site-data";
 import { publicReadiness } from "@/lib/product-readiness";
-import { publicStatusLabel } from "@/lib/public-status";
+import { productStatusLabel } from "@/lib/public-status";
 import { trackPublicEvent } from "@/lib/analytics/events";
 
 function onOpen(slug: string) {
@@ -17,10 +17,10 @@ function CompactProduct({ app }: { app: AppItem }) {
     <Link href={"/apps/" + app.slug} className="product-compact" onClick={() => onOpen(app.slug)}>
       <div className="product-compact-top">
         <Image src={app.icon} alt={"Logotipo de " + app.title} width={128} height={128} sizes="72px" />
-        <span className="status">{publicStatusLabel(readiness.state)}</span>
+        <span className="status">{productStatusLabel(readiness.state)}</span>
       </div>
       <div className="product-compact-body">
-        <small>{readiness.label}</small>
+        
         <h3>{app.title}</h3>
         <p>{app.short}</p>
       </div>
@@ -39,20 +39,20 @@ export function ProductGallery({ limit }: { limit?: number }) {
     <div className="product-showcase">
       <Link href={"/apps/" + featured.slug} className="product-feature" onClick={() => onOpen(featured.slug)}>
         <div className="product-feature-content">
-          <p className="h-eyebrow">PROYECTO CENTRAL DEL ECOSISTEMA</p>
+          <p className="h-eyebrow">PLATAFORMA HOCKER</p>
           <div className="product-readiness">
-            <span className="status">{publicStatusLabel(readiness.state)}</span>
-            <span>{readiness.label}</span>
+            <span className="status">{productStatusLabel(readiness.state)}</span>
+            
           </div>
           <h3>{featured.title}</h3>
           <p className="product-feature-tagline">{featured.tagline}</p>
           <p className="product-feature-description">{featured.summary}</p>
-          <span className="product-feature-action">Conocer el proyecto <span aria-hidden="true">↗</span></span>
+          <span className="product-feature-action">Descubrir Hocker ONE <span aria-hidden="true">↗</span></span>
         </div>
         <div className="product-feature-media">
           <div className="product-feature-rings" aria-hidden="true" />
           <Image src={featured.icon} alt={"Logotipo oficial de " + featured.title} width={512} height={512} sizes="(max-width: 720px) 180px, 280px" />
-          <span className="product-feature-footnote">Identidad oficial · Información del proyecto</span>
+          <span className="product-feature-footnote">Conoce Hocker ONE</span>
         </div>
       </Link>
       {others.length ? <div className="product-compact-grid">{others.map((app) => <CompactProduct app={app} key={app.slug} />)}</div> : null}

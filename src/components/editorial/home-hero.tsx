@@ -13,7 +13,7 @@ export function HomeHero() {
           <p className="h-lead">
             Diseñamos campañas de marketing, desarrollamos software y conectamos procesos con IA y automatización para empresas que quieren crecer.
           </p>
-          <p className="hero-context">Servicios para empresas <span aria-hidden="true">·</span> Tecnología propia en evolución</p>
+          <p className="hero-context">Marketing <span aria-hidden="true">·</span> Software <span aria-hidden="true">·</span> IA y automatización</p>
           <div className="actions">
             <ButtonLink href="/contacto" eventName="contact_started" eventParams={{ funnel: "corporate", origin: "hero" }}>
               Hablemos de tu proyecto
