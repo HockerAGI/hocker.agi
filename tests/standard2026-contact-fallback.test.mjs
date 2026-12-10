@@ -21,6 +21,6 @@ test("contact forms never default to GET, protecting fields from query strings",
 });
 
 test("case and ecosystem routes have a section heading before card h3 titles", () => {
-  assert.match(cases, /<h2 className="sr-only">Casos seleccionados<\/h2>/);
+  assert.match(cases, /<h2 className="h-h3">Del reto a la construcción\.<\/h2>/);
   assert.match(ecosystem, /<h2 className="sr-only">Capacidades, gobernanza y evidencia<\/h2>/);
 });

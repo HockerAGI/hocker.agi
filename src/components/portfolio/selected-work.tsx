@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { PORTFOLIO_CASES } from "@/content/portfolio/cases";
 import { trackPublicEvent } from "@/lib/analytics/events";
+import { publicStatusLabel } from "@/lib/public-status";
 
 export function SelectedWork() {
   return (
@@ -21,7 +22,7 @@ export function SelectedWork() {
         >
           <small>0{index + 1}</small>
           <div>
-            <span className="status">{portfolioCase.status}</span>
+            <span className="status">{publicStatusLabel(portfolioCase.status)}</span>
             <h3 className="h-h3">{portfolioCase.title}</h3>
             <strong>{portfolioCase.strapline}</strong>
           </div>

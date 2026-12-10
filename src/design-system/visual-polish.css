@@ -1,0 +1,125 @@
+/* HOCKER AGI — focused editorial & commercial refinement.
+   Preserves the official brand and original design system tokens. */
+
+.hero-copy .h-lead{max-width:49ch}
+.hero-context{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;margin:1.1rem 0 0;color:#c9d9eb;font-size:.82rem;font-weight:650;letter-spacing:.035em}
+.hero-context span{color:var(--h-blue-electric)}
+.hero-copy .actions{margin-top:1.8rem}
+.hero-copy .actions .button{box-shadow:0 8px 32px rgba(86,156,229,.16)}
+.hero-copy .actions a:focus-visible,.product-showcase a:focus-visible,.case-showcase a:focus-visible{outline:3px solid var(--h-blue-soft);outline-offset:4px}
+
+/* On small viewports the official identity remains in the header.
+   Removing its redundant large hero repeat prevents the privacy panel
+   from covering the brand and shortens the first-screen journey. */
+@media(max-width:980px){
+  .hero .brand-stage{display:none}
+  .hero{min-height:auto}
+  .hero-grid{display:block}
+}
+
+/* A visually substantial feature for the real Hocker ONE identity,
+   without representing a fabricated software interface. */
+.product-showcase{display:grid;gap:16px}
+.product-feature{isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.75fr);min-height:354px;overflow:hidden;position:relative;border-radius:var(--h-radius-xl);border:1px solid rgba(158,203,255,.32);background:
+  radial-gradient(ellipse 65% 100% at 82% 47%,rgba(56,123,204,.19),transparent 78%),
+  linear-gradient(120deg,#121824 3%,#0b1220 52%,#070a10 100%);
+  transition:border-color var(--h-motion-standard),transform var(--h-motion-standard),box-shadow var(--h-motion-standard)}
+.product-feature:hover{border-color:var(--h-blue-electric);transform:translateY(-2px);box-shadow:0 20px 60px rgba(0,0,0,.22)}
+.product-feature-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(1.8rem,4.4vw,4.5rem)}
+.product-feature-content .h-eyebrow{margin:0 0 1rem}
+.product-readiness{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;color:var(--h-text-muted);font-size:.83rem}
+.product-feature h3{font-size:clamp(2.3rem,5vw,4.7rem);line-height:1;letter-spacing:-.045em;margin:1rem 0 .7rem}
+.product-feature-tagline{color:#eef3fa;font-size:clamp(1.1rem,1.7vw,1.4rem);font-weight:600;margin:0}
+.product-feature-description{max-width:55ch;color:#bdcadb;line-height:1.6;margin:.9rem 0 0}
+.product-feature-action{margin-top:1.65rem;color:#b7ddff;font-weight:750;text-decoration:underline;text-underline-offset:.35rem}
+.product-feature-media{position:relative;display:grid;place-items:center;min-height:290px;overflow:hidden}
+.product-feature-media::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(125,177,234,.3);box-shadow:0 0 0 35px rgba(102,164,236,.035),0 0 0 75px rgba(102,164,236,.025)}
+.product-feature-rings{position:absolute;inset:15%;background:radial-gradient(circle at center,rgba(64,126,215,.2),transparent 68%);filter:blur(25px)}
+.product-feature-media img{z-index:1;position:relative;object-fit:contain;width:min(68%,268px);height:auto;aspect-ratio:1;filter:drop-shadow(0 22px 24px rgba(0,0,0,.46))}
+.product-feature-footnote{z-index:1;position:absolute;bottom:22px;right:24px;color:#b0c7e3;font-size:.68rem;letter-spacing:.04em}
+
+.product-compact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.product-compact{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;min-height:214px;padding:22px 22px 24px;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.012));border:1px solid var(--h-border);border-radius:var(--h-radius-lg);transition:border-color var(--h-motion-standard),background var(--h-motion-standard),transform var(--h-motion-standard)}
+.product-compact:hover{border-color:rgba(158,203,255,.56);background:linear-gradient(160deg,rgba(63,120,188,.1),rgba(255,255,255,.024));transform:translateY(-2px)}
+.product-compact-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.product-compact-top img{width:70px;height:70px;object-fit:contain;border-radius:12px}
+.product-compact .status{font-size:.64rem;letter-spacing:.005em;line-height:1.25;text-align:center;max-width:142px;padding:.42rem .55rem}
+.product-compact-body{padding-right:1.3rem}
+.product-compact-body small{color:var(--h-blue-soft);font-size:.77rem;line-height:1.3;display:block;margin-bottom:.35rem}
+.product-compact h3{font-size:clamp(1.25rem,1.7vw,1.75rem);letter-spacing:-.02em;line-height:1.15;margin:0}
+.product-compact p{margin:.5rem 0 0;color:#bdc6d4;line-height:1.45;font-size:.93rem}
+.product-compact-arrow{position:absolute;right:20px;bottom:22px;color:var(--h-blue-soft);font-size:1.2rem}
+
+/* Case study cards communicate evidence scope without invented imagery. */
+.cases-section{background:radial-gradient(70% 60% at 100% 0,rgba(48,91,155,.1),transparent),#05070b}
+.case-showcase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.case-showcase-card{display:flex;flex-direction:column;align-items:flex-start;min-height:485px;padding:clamp(1.5rem,3vw,2.6rem);border:1px solid rgba(255,255,255,.17);border-radius:var(--h-radius-xl);background:linear-gradient(150deg,#151a24,#0b0f17);transition:transform var(--h-motion-standard),border-color var(--h-motion-standard)}
+.case-showcase-card:hover{transform:translateY(-3px);border-color:rgba(158,203,255,.6)}
+.case-showcase-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;margin-bottom:clamp(1.75rem,4vw,3.1rem)}
+.case-showcase-index{color:#8faccc;font-size:.72rem;letter-spacing:.12em;font-weight:750}
+.case-showcase-card .status{font-size:.69rem;letter-spacing:0}
+.case-showcase h3{font-size:clamp(2rem,3vw,3.1rem);line-height:1.05;letter-spacing:-.042em;margin:0}
+.case-showcase-strapline{font-size:1.08rem;color:#dce6f4;margin:.65rem 0 0}
+.case-showcase-summary{color:#b1bed0;max-width:55ch;line-height:1.6}
+.case-showcase-proof{border-top:1px solid var(--h-border);width:100%;padding-top:1.2rem;margin-top:auto}
+.case-showcase-proof .h-eyebrow{font-size:.67rem;color:#9bc9f8}
+.case-showcase-topics{display:flex;flex-wrap:wrap;gap:7px;margin-top:.7rem}
+.case-showcase-topics span{font-size:.75rem;line-height:1.35;padding:.45rem .65rem;border:1px solid rgba(158,203,255,.22);border-radius:999px;color:#d9e6f4}
+.case-showcase-action{margin-top:1.5rem;font-weight:750;color:#b9dcff;text-decoration:underline;text-underline-offset:.3rem}
+
+/* Clearer "who we are" composition, with compliant contrast. */
+.company-intro-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(310px,.8fr);gap:clamp(2rem,7vw,7rem);align-items:end}
+.company-intro-grid .h-h2{max-width:15ch}
+.company-intro-aside{padding:1.25rem 0 0 1.5rem;border-left:2px solid var(--h-blue-electric)}
+.company-intro-aside .h-lead{color:#d8e2ee;margin:0 0 1rem}
+.company-intro-aside>p:not(.h-lead){color:#b7c3d4;line-height:1.65}
+.company-intro-aside .text-link{display:inline-flex;margin-top:.7rem}
+.company-method-section .h-copy{color:#3f4855}
+.company-method-grid .route-card{background:#ffffff;border:1px solid rgba(16,19,26,.15);box-shadow:0 12px 38px rgba(11,17,31,.04)}
+.section-light .route-card p{color:#3f4855}
+.company-method-number{display:block;margin-bottom:1.6rem;font-weight:800;letter-spacing:.14em;font-size:.69rem;color:#195d9b}
+.company-method-grid .route-card h3{font-size:clamp(1.45rem,2vw,2rem);line-height:1.15;margin:0 0 .7rem}
+.company-method-cta{display:flex;justify-content:space-between;align-items:center;gap:1.4rem;margin-top:2.4rem;padding-top:1.5rem;border-top:1px solid rgba(16,19,26,.18)}
+.company-method-cta p{font-size:clamp(1.06rem,1.7vw,1.35rem);font-weight:700;letter-spacing:-.02em;max-width:35ch}
+
+/* Balanced optional-consent controls: equal visibility, compact first view. */
+@media(max-width:720px){
+  .product-feature{grid-template-columns:1fr}
+  .product-feature-content{padding:clamp(1.4rem,5.4vw,2rem) clamp(1.4rem,5vw,2rem) .7rem}
+  .product-feature-media{min-height:190px}
+  .product-feature-media img{width:170px;max-height:170px}
+  .product-feature-footnote{bottom:10px}
+  .product-compact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .product-compact{min-height:200px;padding:17px}
+  .product-compact-top img{height:60px;width:60px}
+  .product-compact .status{font-size:.63rem}
+  .case-showcase{grid-template-columns:1fr}
+  .case-showcase-card{min-height:380px}
+  .company-intro-grid{grid-template-columns:1fr;gap:1.6rem}
+  .company-intro-aside{max-width:60ch;padding-top:0}
+  .company-method-cta{align-items:flex-start;flex-direction:column}
+  .consent-banner{left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));gap:9px;padding:12px 14px;border-radius:15px}
+  .consent-banner p{font-size:.78rem;line-height:1.35;margin:.2rem 0 0}
+  .consent-banner strong{font-size:.84rem}
+  .consent-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
+  .consent-actions .button{width:100%;min-height:44px;padding:.55rem .5rem;font-size:.79rem;line-height:1.18;flex:none}
+  .consent-actions .button:nth-child(1){grid-column:1;grid-row:1}
+  .consent-actions .button:nth-child(2){grid-column:1/-1;grid-row:2}
+  .consent-banner .consent-actions .button:last-child{grid-column:2;grid-row:1}
+}
+@media(max-width:440px){
+  .hero-context{font-size:.76rem;gap:.3rem}
+  .product-compact-grid{grid-template-columns:1fr;gap:10px}
+  .product-compact{min-height:147px;gap:.55rem;padding:16px 18px 17px}
+  .product-compact-top img{width:55px;height:55px}
+  .product-compact .status{max-width:160px}
+  .product-compact-body small{font-size:.72rem}
+  .product-feature h3{font-size:2.45rem}
+  .case-showcase-card{min-height:350px}
+  .case-showcase-top{margin-bottom:1.2rem}
+  .consent-banner p{font-size:.76rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .product-feature,.product-compact,.case-showcase-card{transform:none!important;transition:none!important}
+}
+

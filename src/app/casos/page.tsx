@@ -1,1 +1,50 @@
-import type{Metadata}from"next";import Link from"next/link";import{PORTFOLIO_CASES}from"@/content/portfolio/cases";export const metadata:Metadata={title:"Casos y evidencia",description:"Capacidades y trabajo explicados por problema, contribución y evidencia.",alternates:{canonical:"/casos"}};export default function Page(){return <><section className="page-hero"><div className="container"><p className="h-eyebrow">CASOS</p><h1 className="h-h2">La prueba importa más que la promesa.</h1><p className="h-lead">Los casos públicos distinguen entre evidencia disponible, trabajo documentado y material que todavía no puede mostrarse.</p></div></section><section className="section"><div className="container selected-work"><h2 className="sr-only">Casos seleccionados</h2>{PORTFOLIO_CASES.map(c=><Link href={`/portafolio/${c.slug}`} className="work-row" key={c.slug}><span className="status">{c.status}</span><div><h3>{c.title}</h3><strong>{c.strapline}</strong></div><p>{c.summary}</p></Link>)}</div></section></>}
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PORTFOLIO_CASES } from "@/content/portfolio/cases";
+import { publicStatusLabel } from "@/lib/public-status";
+
+export const metadata: Metadata = {
+  title: "Casos y evidencia",
+  description: "Capacidades y trabajo explicados por problema, contribución y evidencia.",
+  alternates: { canonical: "/casos" }
+};
+
+export default function Page() {
+  return (
+    <>
+      <section className="page-hero">
+        <div className="container">
+          <p className="h-eyebrow">CASOS</p>
+          <h1 className="h-h2">La prueba importa más que la promesa.</h1>
+          <p className="h-lead">Proyectos explicados por reto, contribución y evidencia. Distinguimos trabajo verificable de material documentado.</p>
+        </div>
+      </section>
+      <section className="section cases-section">
+        <div className="container">
+          <div className="section-head">
+            <div><p className="h-eyebrow">TRABAJO SELECCIONADO</p><h2 className="h-h3">Del reto a la construcción.</h2></div>
+            <p className="h-copy">Los casos muestran aportaciones reales. No publicamos capturas ni cifras sin fuente.</p>
+          </div>
+          <div className="case-showcase">
+            {PORTFOLIO_CASES.map((item, index) => (
+              <Link href={"/portafolio/" + item.slug} className="case-showcase-card" key={item.slug}>
+                <div className="case-showcase-top">
+                  <span className="case-showcase-index">0{index + 1} / CASO</span>
+                  <span className="status">{publicStatusLabel(item.status)}</span>
+                </div>
+                <h3>{item.title}</h3>
+                <p className="case-showcase-strapline">{item.strapline}</p>
+                <p className="case-showcase-summary">{item.summary}</p>
+                <div className="case-showcase-proof">
+                  <span className="h-eyebrow">ÁREAS DE TRABAJO DOCUMENTADAS</span>
+                  <div className="case-showcase-topics">{item.contribution.slice(0, 3).map((part) => <span key={part}>{part}</span>)}</div>
+                </div>
+                <span className="case-showcase-action">Explorar caso <span aria-hidden="true">↗</span></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
