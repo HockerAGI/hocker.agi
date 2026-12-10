@@ -21,7 +21,7 @@ export function EvidenceCard({ item }: { item: EvidenceItem }) {
         <span className="status">{publicStatusLabel(item.status)}</span>
         <h3>{item.title}</h3>
         <p>{item.summary}</p>
-        <span className="evidence-open-label">Ver contexto</span>
+        <span className="evidence-open-label">Descubrir proyecto</span>
       </summary>
       <div className="evidence-details">
         <div>
@@ -29,7 +29,7 @@ export function EvidenceCard({ item }: { item: EvidenceItem }) {
           <strong>{item.role}</strong>
         </div>
         <div>
-          <small>Qué demuestra</small>
+          <small>Lo que desarrollamos</small>
           <strong>{item.demonstrates}</strong>
         </div>
         {item.metric && item.metricSource ? (

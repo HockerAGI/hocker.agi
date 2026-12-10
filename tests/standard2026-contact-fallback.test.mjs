@@ -12,7 +12,7 @@ test("contact page exposes direct contact when webhook delivery is absent", () =
   assert.match(contact, /captureConfigured\?<LeadForm\/>:/);
   assert.match(contact, /PUBLIC_SITE\.whatsapp/);
   assert.match(contact, /mailto:\$\{PUBLIC_SITE\.email\}/);
-  assert.match(contact, /formulario de registro no está disponible/);
+  assert.match(contact, /Cuéntanos qué quieres crear, mejorar o automatizar/);
 });
 
 test("contact forms never default to GET, protecting fields from query strings", () => {
@@ -21,6 +21,6 @@ test("contact forms never default to GET, protecting fields from query strings",
 });
 
 test("case and ecosystem routes have a section heading before card h3 titles", () => {
-  assert.match(cases, /<h2 className="h-h3">Del reto a la construcción\.<\/h2>/);
-  assert.match(ecosystem, /<h2 className="sr-only">Capacidades, gobernanza y evidencia<\/h2>/);
+  assert.match(cases, /<h2 className="h-h3">Cada proyecto tiene una historia\.<\/h2>/);
+  assert.match(ecosystem, /<h2 className="sr-only">Áreas de especialización tecnológica<\/h2>/);
 });

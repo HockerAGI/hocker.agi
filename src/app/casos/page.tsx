@@ -15,15 +15,15 @@ export default function Page() {
       <section className="page-hero">
         <div className="container">
           <p className="h-eyebrow">CASOS</p>
-          <h1 className="h-h2">La prueba importa más que la promesa.</h1>
-          <p className="h-lead">Proyectos explicados por reto, contribución y evidencia. Distinguimos trabajo verificable de material documentado.</p>
+          <h1 className="h-h2">Proyectos que reflejan lo que hacemos.</h1>
+          <p className="h-lead">Conoce proyectos creados desde la estrategia, el diseño y la tecnología.</p>
         </div>
       </section>
       <section className="section cases-section">
         <div className="container">
           <div className="section-head">
-            <div><p className="h-eyebrow">TRABAJO SELECCIONADO</p><h2 className="h-h3">Del reto a la construcción.</h2></div>
-            <p className="h-copy">Los casos muestran aportaciones reales. No publicamos capturas ni cifras sin fuente.</p>
+            <div><p className="h-eyebrow">PROYECTOS DESTACADOS</p><h2 className="h-h3">Cada proyecto tiene una historia.</h2></div>
+            <p className="h-copy">Explora sus objetivos, soluciones y áreas de trabajo.</p>
           </div>
           <div className="case-showcase">
             {PORTFOLIO_CASES.map((item, index) => (
@@ -36,7 +36,7 @@ export default function Page() {
                 <p className="case-showcase-strapline">{item.strapline}</p>
                 <p className="case-showcase-summary">{item.summary}</p>
                 <div className="case-showcase-proof">
-                  <span className="h-eyebrow">ÁREAS DE TRABAJO DOCUMENTADAS</span>
+                  <span className="h-eyebrow">ÁREAS DE DESARROLLO</span>
                   <div className="case-showcase-topics">{item.contribution.slice(0, 3).map((part) => <span key={part}>{part}</span>)}</div>
                 </div>
                 <span className="case-showcase-action">Explorar caso <span aria-hidden="true">↗</span></span>

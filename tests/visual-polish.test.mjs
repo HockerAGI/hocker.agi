@@ -21,9 +21,9 @@ test("hero preserves official branding while identifying services and direct con
 });
 
 test("product stages remain honest, localized, and distinct from services", () => {
-  assert.match(home, /Productos propios\. Evolución transparente\./);
+  assert.match(home, /Tecnología que estamos creando\./);
   assert.match(products, /publicReadiness\(/);
-  assert.match(products, /publicStatusLabel\(/);
+  assert.match(products, /productStatusLabel\(/);
   assert.match(products, /product-feature/);
   assert.match(products, /product-compact-grid/);
   for (const name of ["VERIFIED", "DOCUMENTED", "IN_PROGRESS", "TARGET"]) {
@@ -34,14 +34,14 @@ test("product stages remain honest, localized, and distinct from services", () =
 
 test("cases present real documented contributions without fabricating media or KPIs", () => {
   assert.match(cases, /item\.contribution\.slice\(0, 3\)/);
-  assert.match(cases, /No publicamos capturas ni cifras sin fuente/);
+  assert.match(cases, /Explora sus objetivos, soluciones y áreas de trabajo/);
   assert.match(cases, /publicStatusLabel/);
 });
 
 test("light enterprise cards use WCAG text contrast and preserve direct contact", () => {
   assert.match(styles, /\.section-light \.route-card p\{color:#3f4855\}/);
   assert.match(company, /href="\/contacto"/);
-  assert.match(company, /trabajo comprobable/);
+  assert.match(company, /idea a la solución/);
 });
 
 test("mobile consent keeps three equally accessible actions in a compact layout", () => {
