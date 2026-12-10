@@ -1,1 +1,30 @@
-import{BrandStage}from"@/components/brand/brand-stage";import{ButtonLink}from"@/components/ui/button";import{TextLink}from"@/components/ui/text-link";export function HomeHero(){return <section className="hero"><div className="container hero-grid"><div className="hero-copy h-reveal"><p className="h-eyebrow">HOCKER AGI TECHNOLOGIES</p><h1 className="h-display">Ideas que funcionan. <span>Sistemas que evolucionan.</span></h1><p className="h-lead">IA, software, automatización y marketing para convertir oportunidades en resultados.</p><div className="actions"><ButtonLink href="#objetivos" eventName="hero_solution_click" eventParams={{ funnel: "corporate" }}>Explorar soluciones</ButtonLink><TextLink href="#prueba">Ver lo que hacemos</TextLink></div></div><BrandStage/></div></section>}
+import { BrandStage } from "@/components/brand/brand-stage";
+import { ButtonLink } from "@/components/ui/button";
+
+export function HomeHero() {
+  return (
+    <section className="hero">
+      <div className="container hero-grid">
+        <div className="hero-copy h-reveal">
+          <p className="h-eyebrow">HOCKER AGI TECHNOLOGIES</p>
+          <h1 className="h-display">
+            Ideas que funcionan. <span>Sistemas que evolucionan.</span>
+          </h1>
+          <p className="h-lead">
+            Diseñamos campañas de marketing, desarrollamos software y conectamos procesos con IA y automatización para empresas que quieren crecer.
+          </p>
+          <p className="hero-context">Servicios para empresas <span aria-hidden="true">·</span> Tecnología propia en evolución</p>
+          <div className="actions">
+            <ButtonLink href="/contacto" eventName="contact_started" eventParams={{ funnel: "corporate", origin: "hero" }}>
+              Hablemos de tu proyecto
+            </ButtonLink>
+            <ButtonLink href="#objetivos" variant="secondary" eventName="hero_solution_click" eventParams={{ funnel: "corporate" }}>
+              Explorar soluciones
+            </ButtonLink>
+          </div>
+        </div>
+        <BrandStage />
+      </div>
+    </section>
+  );
+}

@@ -2,6 +2,7 @@
 
 import type { EvidenceItem } from "@/content/portfolio/evidence";
 import { trackPublicEvent } from "@/lib/analytics/events";
+import { publicStatusLabel } from "@/lib/public-status";
 
 export function EvidenceCard({ item }: { item: EvidenceItem }) {
   return (
@@ -17,7 +18,7 @@ export function EvidenceCard({ item }: { item: EvidenceItem }) {
       }}
     >
       <summary>
-        <span className="status">{item.status}</span>
+        <span className="status">{publicStatusLabel(item.status)}</span>
         <h3>{item.title}</h3>
         <p>{item.summary}</p>
         <span className="evidence-open-label">Ver contexto</span>
