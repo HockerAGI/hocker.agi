@@ -129,3 +129,11 @@
 
 /* Editorial commerce imagery, with reserved aspect ratio and honest caption. */
 .case-cover{margin:0 0 1.25rem;width:100%;min-width:0}.case-cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:12px;background:#10141d}.case-cover figcaption{font-size:.75rem;line-height:1.4;margin-top:.5rem;color:inherit;opacity:.85}.commerce-showcase{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(1.5rem,4vw,3rem)}.commerce-showcase .case-cover{margin:0}@media(max-width:768px){.commerce-showcase{grid-template-columns:minmax(0,1fr)}}
+
+/* Keep interim layouts complete while approved media is being uploaded. */
+.product-feature-text-only,.commerce-showcase-text-only{grid-template-columns:minmax(0,1fr)}
+.product-feature-text-only .product-feature-content{padding:clamp(1.8rem,4.4vw,4.5rem)}
+.home-case-feature{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,4vw,3rem);margin-top:clamp(1.5rem,4vw,3rem);padding:clamp(1.25rem,3vw,2rem);border:1px solid rgba(16,19,26,.15);border-radius:var(--h-radius-xl);background:#eef1f5}
+.home-case-feature .case-cover{margin:0}
+.home-case-feature .h-eyebrow,.home-case-feature .text-link{color:#185e9d}
+@media(max-width:768px){.home-case-feature{grid-template-columns:minmax(0,1fr)}}

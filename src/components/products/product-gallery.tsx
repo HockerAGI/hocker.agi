@@ -11,12 +11,12 @@ function onOpen(slug: string) {
   trackPublicEvent("product_opened", { product: slug, funnel: "corporate" });
 }
 
-function CompactProduct({ app }: { app: AppItem }) {
+function CompactProduct({ app, hasIcon }: { app: AppItem; hasIcon: boolean }) {
   const readiness = publicReadiness(app.slug, app.availability);
   return (
     <Link href={"/apps/" + app.slug} className="product-compact" onClick={() => onOpen(app.slug)}>
       <div className="product-compact-top">
-        <Image src={app.icon} alt={"Logotipo de " + app.title} width={128} height={128} sizes="72px" />
+        {hasIcon ? <Image src={app.icon} alt={"Logotipo de " + app.title} width={128} height={128} sizes="72px" /> : null}
         <span className="status">{productStatusLabel(readiness.state)}</span>
       </div>
       <div className="product-compact-body">
@@ -29,7 +29,7 @@ function CompactProduct({ app }: { app: AppItem }) {
   );
 }
 
-export function ProductGallery({ limit }: { limit?: number }) {
+export function ProductGallery({ limit, availableIcons }: { limit?: number; availableIcons: string[] }) {
   const apps = limit ? APPS.slice(0, limit) : APPS;
   const [featured, ...others] = apps;
   if (!featured) return null;
@@ -37,7 +37,7 @@ export function ProductGallery({ limit }: { limit?: number }) {
 
   return (
     <div className="product-showcase">
-      <Link href={"/apps/" + featured.slug} className="product-feature" onClick={() => onOpen(featured.slug)}>
+      <Link href={"/apps/" + featured.slug} className={availableIcons.includes(featured.icon) ? "product-feature" : "product-feature product-feature-text-only"} onClick={() => onOpen(featured.slug)}>
         <div className="product-feature-content">
           <p className="h-eyebrow">PLATAFORMA HOCKER</p>
           <div className="product-readiness">
@@ -49,13 +49,13 @@ export function ProductGallery({ limit }: { limit?: number }) {
           <p className="product-feature-description">{featured.summary}</p>
           <span className="product-feature-action">Descubrir Hocker ONE <span aria-hidden="true">↗</span></span>
         </div>
-        <div className="product-feature-media">
+        {availableIcons.includes(featured.icon) ? <div className="product-feature-media">
           <div className="product-feature-rings" aria-hidden="true" />
           <Image src={featured.icon} alt={"Logotipo oficial de " + featured.title} width={512} height={512} sizes="(max-width: 720px) 180px, 280px" />
           <span className="product-feature-footnote">Conoce Hocker ONE</span>
-        </div>
+        </div> : null}
       </Link>
-      {others.length ? <div className="product-compact-grid">{others.map((app) => <CompactProduct app={app} key={app.slug} />)}</div> : null}
+      {others.length ? <div className="product-compact-grid">{others.map((app) => <CompactProduct app={app} hasIcon={availableIcons.includes(app.icon)} key={app.slug} />)}</div> : null}
     </div>
   );
 }

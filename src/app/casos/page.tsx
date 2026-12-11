@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CaseCover } from "@/components/portfolio/case-cover";
-import { PORTFOLIO_CASES } from "@/content/portfolio/cases";
+import { publicPortfolioCases } from "@/lib/asset-availability";
 import { publicStatusLabel } from "@/lib/public-status";
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export default function Page() {
             <p className="h-copy">Explora sus objetivos, soluciones y áreas de trabajo.</p>
           </div>
           <div className="case-showcase">
-            {PORTFOLIO_CASES.map((item, index) => (
+            {publicPortfolioCases().map((item, index) => (
               <Link href={"/portafolio/" + item.slug} className="case-showcase-card" key={item.slug}>
                 <div className="case-showcase-top">
                   <span className="case-showcase-index">0{index + 1} / CASO</span>

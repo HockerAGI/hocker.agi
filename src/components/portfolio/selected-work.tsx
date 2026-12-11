@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { CaseCover } from "@/components/portfolio/case-cover";
-import { PORTFOLIO_CASES } from "@/content/portfolio/cases";
+import type { PortfolioCase } from "@/content/portfolio/cases";
 import { trackPublicEvent } from "@/lib/analytics/events";
 import { publicStatusLabel } from "@/lib/public-status";
 
-export function SelectedWork() {
+export function SelectedWork({ cases }: { cases: PortfolioCase[] }) {
   return (
     <div className="selected-work">
-      {PORTFOLIO_CASES.map((portfolioCase, index) => (
+      {cases.map((portfolioCase, index) => (
         <Link
           href={`/portafolio/${portfolioCase.slug}`}
           className="work-row"

@@ -19,5 +19,20 @@ const legacyNexpa=await fetch(baseUrl+"/apps/nexpa-app",{redirect:"manual"});ass
 await assertAsset("/showcase/ecommerce-dropshipping.webp",/image\/webp/i);
 for(const route of ["/casos","/portafolio","/soluciones","/portafolio/ecommerce-dropshipping"]){const html=await assertPage(route,"ecommerce-dropshipping");assert.ok(html.includes("ecommerce-dropshipping.webp"),route+" should render the commercial illustration");}
 const former=await fetch(baseUrl+"/portafolio/score-store",{redirect:"manual"});assert.equal(former.status,308);assert.equal(new URL(former.headers.get("location")??"",baseUrl).pathname,"/portafolio/ecommerce-dropshipping");
+await assertAsset("/favicon.ico",/image\/(?:x-icon|vnd\.microsoft\.icon)/i);
+for(const name of ["favicon-96.png","icon-192.png","icon-maskable.png"])await assertAsset("/"+name,/image\/png/i);
+await assertAsset("/showcase/hocker-agi-web-case.webp",/image\/webp/i);
+await assertAsset("/social/og-caso-hocker-agi.png",/image\/png/i);
+for(const route of ["/","/casos","/portafolio","/portafolio/hocker-agi"]){
+ const html=await assertPage(route,"Hocker AGI");
+ assert.ok(html.includes("hocker-agi-web-case.webp"),route+" must render the corporate case showcase");
+}
+const casePage=await assertPage("/portafolio/hocker-agi","og:image");
+assert.ok(casePage.includes("/social/og-caso-hocker-agi.png"));
+const manifestResponse=await fetch(baseUrl+"/manifest.webmanifest");
+assert.equal(manifestResponse.status,200);
+const manifest=await manifestResponse.json();
+assert.ok(manifest.icons.some(icon=>icon.src==="/icon-maskable.png"&&icon.purpose==="maskable"));
+assert.ok(manifest.icons.some(icon=>icon.src==="/icon-192.png"&&icon.sizes==="192x192"));
 await assertMetaVerification();
 console.log("Production smoke checks passed for HOCKER TRIAD routes, redirects, truth, brand assets, and Meta domain verification.");
