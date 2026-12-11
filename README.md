@@ -20,7 +20,7 @@ La comunicación pública separa capacidad, madurez y evidencia. No se publican 
 ## Objetivos
 
 - Presentar soluciones de inteligencia artificial, automatización, software y marketing por resultado de negocio.
-- Comunicar los diez productos del catálogo con su identidad original y un estado público verificable.
+- Comunicar los nueve productos del catálogo con su identidad original y un estado público verificable.
 - Explicar el modelo de AGIs sin exponer secretos ni presentar ejecución material autónoma.
 - Captar oportunidades mediante formulario, correo y continuidad opcional por WhatsApp.
 - Mantener SEO técnico, datos estructurados, privacidad revocable, seguridad y experiencia mobile-first.

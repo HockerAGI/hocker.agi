@@ -17,7 +17,6 @@ const productSlugs = [
   "trackhok",
   "nexpa",
   "hocker-up",
-  "hocker-supply",
 ];
 const restoredOriginalSlugs = [
   "hocker-one",
@@ -27,7 +26,6 @@ const restoredOriginalSlugs = [
   "trackhok",
   "nexpa",
   "hocker-up",
-  "hocker-supply",
 ];
 
 const expectedAssets = [
