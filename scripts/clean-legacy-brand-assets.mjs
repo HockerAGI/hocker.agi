@@ -12,7 +12,6 @@ const slugs = [
   "trackhok",
   "nexpa",
   "hocker-up",
-  "hocker-supply",
 ];
 
 const legacyFiles = slugs.flatMap((slug) => [
