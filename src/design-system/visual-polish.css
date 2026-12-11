@@ -126,3 +126,6 @@
 
 /* Preserve dark lettering from the official Hub logo without recoloring it. */
 .app-detail-logo-light{background:#f4f7fb;border-radius:18px;padding:clamp(12px,2vw,24px);object-fit:contain;}
+
+/* Editorial commerce imagery, with reserved aspect ratio and honest caption. */
+.case-cover{margin:0 0 1.25rem;width:100%;min-width:0}.case-cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:12px;background:#10141d}.case-cover figcaption{font-size:.75rem;line-height:1.4;margin-top:.5rem;color:inherit;opacity:.85}.commerce-showcase{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(1.5rem,4vw,3rem)}.commerce-showcase .case-cover{margin:0}@media(max-width:768px){.commerce-showcase{grid-template-columns:minmax(0,1fr)}}

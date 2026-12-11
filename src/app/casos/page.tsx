@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CaseCover } from "@/components/portfolio/case-cover";
 import { PORTFOLIO_CASES } from "@/content/portfolio/cases";
 import { publicStatusLabel } from "@/lib/public-status";
 
@@ -32,6 +33,7 @@ export default function Page() {
                   <span className="case-showcase-index">0{index + 1} / CASO</span>
                   <span className="status">{publicStatusLabel(item.status)}</span>
                 </div>
+                {item.cover ? <CaseCover cover={item.cover}/> : null}
                 <h3>{item.title}</h3>
                 <p className="case-showcase-strapline">{item.strapline}</p>
                 <p className="case-showcase-summary">{item.summary}</p>

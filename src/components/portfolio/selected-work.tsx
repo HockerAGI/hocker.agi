@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CaseCover } from "@/components/portfolio/case-cover";
 import { PORTFOLIO_CASES } from "@/content/portfolio/cases";
 import { trackPublicEvent } from "@/lib/analytics/events";
 import { publicStatusLabel } from "@/lib/public-status";
@@ -27,6 +28,7 @@ export function SelectedWork() {
             <strong>{portfolioCase.strapline}</strong>
           </div>
           <div>
+            {portfolioCase.cover ? <CaseCover cover={portfolioCase.cover}/> : null}
             <p>{portfolioCase.summary}</p>
             <span className="text-link">
               Ver caso <span aria-hidden="true">→</span>
