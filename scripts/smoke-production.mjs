@@ -7,7 +7,13 @@ async function assertMetaVerification(){const response=await fetch(baseUrl+"/pxw
 await waitForServer();
 const home=await assertPage("/","Ideas que funcionan");assert.match(home,/Sistemas que evolucionan/i);assert.doesNotMatch(home,/SYSTEM VIEW|GOVERNED|CONTROL PLANE/i);assert.match(home,/\+52 664 209 1143/);assert.doesNotMatch(home,/\+52 663 209 1143/);
 for(const[pathname,text]of [["/soluciones","Soluciones hechas para tus objetivos"],["/apps","Tecnología desarrollada con visión"],["/agis","IA para transformar ideas en posibilidades"],["/casos","Proyectos que reflejan lo que hacemos"],["/portafolio","Construyo ideas"],["/portafolio/hocker-agi","Hocker AGI Technologies"],["/portafolio/score-store","Score Store"],["/apps/hocker-one","Hocker ONE"],["/apps/hocker-wallet","subwallets"],["/apps/hocker-hub","Hocker Hub"],["/apps/nexpa","NEXPA"]])await assertPage(pathname,text);
-for(const[pathname,type]of [["/brand/hocker-agi-official-transparent.png",/image\/png/i],["/brand/hocker-agi-symbol-transparent-512.png",/image\/png/i],["/icon.png",/image\/png/i],["/apple-icon.png",/image\/png/i],["/og-image.png",/image\/png/i],["/apps/hocker-hub/icon.png",/image\/png/i],["/apps/hocker-one/cover.webp",/image\/webp/i],["/apps/hocker-wallet/og-image.webp",/image\/webp/i]])await assertAsset(pathname,type);
+for(const[pathname,type]of [["/brand/hocker-agi-official-transparent.png",/image\/png/i],["/brand/hocker-agi-symbol-transparent-512.png",/image\/png/i],["/icon.png",/image\/png/i],["/apple-icon.png",/image\/png/i],["/og-image.png",/image\/png/i],["/apps/hocker-hub/icon.png",/image\/png/i],["/apps/hocker-one/logo-horizontal.png",/image\/png/i],["/apps/hocker-wallet/og-image.png",/image\/png/i]])await assertAsset(pathname,type);
+const productSlugs=["hocker-one","hocker-ads","hocker-hub","hocker-drive-cloud","hocker-wallet","chido-casino","trackhok","nexpa","hocker-up"];
+for(const slug of productSlugs){
+ for(const name of ["icon.png","logo-horizontal.png","og-image.png"])await assertAsset("/apps/"+slug+"/"+name,/image\/png/i);
+ const page=await assertPage("/apps/"+slug,"og:image");
+ assert.ok(page.includes("/apps/"+slug+"/og-image.png"),slug+" should have its own social image");
+}
 const legacyPortfolio=await fetch(baseUrl+"/portfolio",{redirect:"manual"});assert.ok([307,308].includes(legacyPortfolio.status),"legacy portfolio should redirect permanently");assert.equal(new URL(legacyPortfolio.headers.get("location")??"",baseUrl).pathname,"/portafolio");
 const legacyNexpa=await fetch(baseUrl+"/apps/nexpa-app",{redirect:"manual"});assert.ok([307,308].includes(legacyNexpa.status),"legacy NEXPA route should redirect permanently");assert.equal(new URL(legacyNexpa.headers.get("location")??"",baseUrl).pathname,"/apps/nexpa");
 await assertMetaVerification();

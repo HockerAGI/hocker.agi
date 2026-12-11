@@ -123,3 +123,6 @@
   .product-feature,.product-compact,.case-showcase-card{transform:none!important;transition:none!important}
 }
 
+
+/* Preserve dark lettering from the official Hub logo without recoloring it. */
+.app-detail-logo-light{background:#f4f7fb;border-radius:18px;padding:clamp(12px,2vw,24px);object-fit:contain;}
