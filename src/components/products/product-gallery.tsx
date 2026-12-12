@@ -29,7 +29,7 @@ function CompactProduct({ app, hasIcon }: { app: AppItem; hasIcon: boolean }) {
   );
 }
 
-export function ProductGallery({ limit, availableIcons }: { limit?: number; availableIcons: string[] }) {
+export function ProductGallery({ limit, availableIcons, featuredShowcase }: { limit?: number; availableIcons: string[]; featuredShowcase?: string }) {
   const apps = limit ? APPS.slice(0, limit) : APPS;
   const [featured, ...others] = apps;
   if (!featured) return null;
@@ -37,7 +37,7 @@ export function ProductGallery({ limit, availableIcons }: { limit?: number; avai
 
   return (
     <div className="product-showcase">
-      <Link href={"/apps/" + featured.slug} className={availableIcons.includes(featured.icon) ? "product-feature" : "product-feature product-feature-text-only"} onClick={() => onOpen(featured.slug)}>
+      <Link href={"/apps/" + featured.slug} className={(featuredShowcase || availableIcons.includes(featured.icon)) ? "product-feature" : "product-feature product-feature-text-only"} onClick={() => onOpen(featured.slug)}>
         <div className="product-feature-content">
           <p className="h-eyebrow">PLATAFORMA HOCKER</p>
           <div className="product-readiness">
@@ -49,7 +49,7 @@ export function ProductGallery({ limit, availableIcons }: { limit?: number; avai
           <p className="product-feature-description">{featured.summary}</p>
           <span className="product-feature-action">Descubrir Hocker ONE <span aria-hidden="true">↗</span></span>
         </div>
-        {availableIcons.includes(featured.icon) ? <div className="product-feature-media">
+        {featuredShowcase ? <div className="product-feature-showcase"><Image src={featuredShowcase} alt="Presentación editorial de Hocker ONE y su panel operativo" width={1600} height={900} sizes="(max-width: 980px) 92vw, (max-width: 1400px) 42vw, 600px"/><span className="product-showcase-caption">Presentación del producto · no es un estado en tiempo real</span></div> : availableIcons.includes(featured.icon) ? <div className="product-feature-media">
           <div className="product-feature-rings" aria-hidden="true" />
           <Image src={featured.icon} alt={"Logotipo oficial de " + featured.title} width={512} height={512} sizes="(max-width: 720px) 180px, 280px" />
           <span className="product-feature-footnote">Conoce Hocker ONE</span>

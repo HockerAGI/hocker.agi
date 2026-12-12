@@ -34,5 +34,15 @@ assert.equal(manifestResponse.status,200);
 const manifest=await manifestResponse.json();
 assert.ok(manifest.icons.some(icon=>icon.src==="/icon-maskable.png"&&icon.purpose==="maskable"));
 assert.ok(manifest.icons.some(icon=>icon.src==="/icon-192.png"&&icon.sizes==="192x192"));
+for(const [route,asset] of [["/","hocker-one-showcase.webp"],["/apps","hocker-one-showcase.webp"],["/apps/hocker-one","hocker-one-showcase.webp"],["/agis","hocker-ai-ecosystem.webp"],["/ecosistema","hocker-ai-ecosystem.webp"],["/portafolio","pinocho-project.webp"],["/portafolio","armando-chavez.webp"],["/empresa","armando-chavez.webp"]]){
+ const html=await assertPage(route,"Hocker");
+ assert.ok(html.includes(asset),route+" should render "+asset);
+}
+for(const file of ["hocker-one-showcase.webp","hocker-ai-ecosystem.webp","pinocho-project.webp"])await assertAsset("/showcase/"+file,/image\/webp/i);
+await assertAsset("/people/armando-chavez.webp",/image\/webp/i);
+for(const [route,asset] of [["/portafolio","og-portafolio.png"],["/portafolio/ecommerce-dropshipping","og-caso-ecommerce-dropshipping.png"]]){
+ const html=await assertPage(route,"og:image");
+ assert.ok(html.includes("/social/"+asset));
+}
 await assertMetaVerification();
 console.log("Production smoke checks passed for HOCKER TRIAD routes, redirects, truth, brand assets, and Meta domain verification.");
