@@ -123,3 +123,33 @@
   .product-feature,.product-compact,.case-showcase-card{transform:none!important;transition:none!important}
 }
 
+
+/* Preserve dark lettering from the official Hub logo without recoloring it. */
+.app-detail-logo-light{background:#f4f7fb;border-radius:18px;padding:clamp(12px,2vw,24px);object-fit:contain;}
+
+/* Editorial commerce imagery, with reserved aspect ratio and honest caption. */
+.case-cover{margin:0 0 1.25rem;width:100%;min-width:0}.case-cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:12px;background:#10141d}.case-cover figcaption{font-size:.75rem;line-height:1.4;margin-top:.5rem;color:inherit;opacity:.85}.commerce-showcase{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(1.5rem,4vw,3rem)}.commerce-showcase .case-cover{margin:0}@media(max-width:768px){.commerce-showcase{grid-template-columns:minmax(0,1fr)}}
+
+/* Keep interim layouts complete while approved media is being uploaded. */
+.product-feature-text-only,.commerce-showcase-text-only{grid-template-columns:minmax(0,1fr)}
+.product-feature-text-only .product-feature-content{padding:clamp(1.8rem,4.4vw,4.5rem)}
+.home-case-feature{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,4vw,3rem);margin-top:clamp(1.5rem,4vw,3rem);padding:clamp(1.25rem,3vw,2rem);border:1px solid rgba(16,19,26,.15);border-radius:var(--h-radius-xl);background:#eef1f5}
+.home-case-feature .case-cover{margin:0}
+.home-case-feature .h-eyebrow,.home-case-feature .text-link{color:#185e9d}
+@media(max-width:768px){.home-case-feature{grid-template-columns:minmax(0,1fr)}}
+
+/* Approved editorial media: preserve the full image and reserve responsive space. */
+.founder-portrait{width:min(100%,400px);margin:0 0 1.3rem}
+.founder-portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;border-radius:var(--h-radius-lg);border:1px solid var(--h-border)}
+.founder-bridge{align-items:center}.founder-bridge .founder-portrait{max-width:280px}
+.nova-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.nova-showcase{min-width:0}.nova-showcase .case-cover{margin:0}
+.product-feature-showcase{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(1rem,2.5vw,2rem)}
+.product-feature-showcase img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:12px;border:1px solid var(--h-border)}
+.product-showcase-caption{color:#bdcadb;font-size:.75rem;margin-top:.55rem;line-height:1.4}
+.product-detail-showcase{max-width:960px;margin:0 auto 2rem}
+.evidence-media{margin:0 0 1rem;min-width:0}
+.evidence-media img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:10px;background:#10141d}
+.evidence-media figcaption{font-size:.75rem;color:var(--h-text-muted);line-height:1.45;margin-top:.45rem}
+.app-detail-logo{width:100%;height:auto}
+@media(max-width:980px){.nova-hero-grid{grid-template-columns:minmax(0,1fr)}.founder-portrait{max-width:360px}.product-feature-showcase{padding:1.3rem}}

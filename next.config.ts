@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
       { source: "/live", destination: "/empresa", permanent: true },
       { source: "/status", destination: "/empresa", permanent: true },
       { source: "/apps/nexpa-app", destination: "/apps/nexpa", permanent: true },
+      { source: "/portafolio/score-store", destination: "/portafolio/ecommerce-dropshipping", permanent: true },
     ];
   },
   async headers() {

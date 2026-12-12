@@ -1,14 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { PORTFOLIO_CASES } from "@/content/portfolio/cases";
+import { CaseCover } from "@/components/portfolio/case-cover";
+import type { PortfolioCase } from "@/content/portfolio/cases";
 import { trackPublicEvent } from "@/lib/analytics/events";
 import { publicStatusLabel } from "@/lib/public-status";
 
-export function SelectedWork() {
+export function SelectedWork({ cases }: { cases: PortfolioCase[] }) {
   return (
     <div className="selected-work">
-      {PORTFOLIO_CASES.map((portfolioCase, index) => (
+      {cases.map((portfolioCase, index) => (
         <Link
           href={`/portafolio/${portfolioCase.slug}`}
           className="work-row"
@@ -27,6 +28,7 @@ export function SelectedWork() {
             <strong>{portfolioCase.strapline}</strong>
           </div>
           <div>
+            {portfolioCase.cover ? <CaseCover cover={portfolioCase.cover}/> : null}
             <p>{portfolioCase.summary}</p>
             <span className="text-link">
               Ver caso <span aria-hidden="true">→</span>
