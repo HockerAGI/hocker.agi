@@ -30,8 +30,8 @@ test("internal markers, unverified product readiness and reviewer notes are not 
 });
 test("real contact fallback and functional controls remain intact", () => {
   const contact = read("src/app/contacto/page.tsx");
-  assert.match(contact, /LEADS_WEBHOOK_URL/);
-  assert.match(contact, /PUBLIC_SITE\.whatsapp/);
+  assert.match(read("src/lib/lead-config.ts"), /LEADS_WEBHOOK_URL/);
+  assert.match(read("src/components/conversion/contact-panel.tsx"), /PUBLIC_SITE\.whatsapp/);
   assert.match(contact, /mailto:/);
   assert.match(read("src/components/analytics-consent.tsx"), /Solo necesarias/);
 });
