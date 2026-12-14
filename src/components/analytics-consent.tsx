@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import {rememberCampaign,clearCampaign} from "@/lib/analytics/attribution";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "hocker.consent.v2";
@@ -10,7 +11,7 @@ const LEGACY_ACCEPTED = '{"analytics":true,"ads":true}';
 const LEGACY_REJECTED = '{"analytics":false,"ads":false}';
 
 type ConsentState = { analytics: boolean; ads: boolean };
-type MetaPixel = ((...args: unknown[]) => void) & { queue: unknown[][] };
+type MetaPixel = ((...args: unknown[]) => void) & { queue: unknown[][]; callMethod?: (...args:unknown[])=>void; push?: MetaPixel; loaded?:boolean; version?:string };
 
 function loadScript(id: string, src: string) {
   if (document.getElementById(id)) return;
@@ -25,7 +26,7 @@ function enableOptionalMeasurement(consent: ConsentState) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
   const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 
-  if (consent.analytics && gaId) {
+  if (consent.analytics && gaId && !document.getElementById("hocker-ga")) {
     loadScript("hocker-ga", `https://www.googletagmanager.com/gtag/js?id=${gaId}`);
     const win = window as typeof window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
     win.dataLayer = win.dataLayer || [];
@@ -36,17 +37,18 @@ function enableOptionalMeasurement(consent: ConsentState) {
     win.gtag("config", gaId, { anonymize_ip: true });
   }
 
-  if (consent.ads && pixelId) {
+  if (consent.ads && pixelId && !document.getElementById("hocker-meta-pixel")) {
     const win = window as typeof window & { fbq?: MetaPixel };
     if (!win.fbq) {
       const queue: unknown[][] = [];
       const fbq = ((...args: unknown[]) => {
-        queue.push(args);
+        if(fbq.callMethod)fbq.callMethod(...args);else queue.push(args);
       }) as MetaPixel;
-      fbq.queue = queue;
-      win.fbq = fbq;
+      fbq.queue = queue;fbq.push=fbq;fbq.loaded=true;fbq.version="2.0";
+      win.fbq = fbq;(window as typeof window & {_fbq?:MetaPixel})._fbq=fbq;
     }
     loadScript("hocker-meta-pixel", "https://connect.facebook.net/en_US/fbevents.js");
+    win.fbq("consent","grant");
     win.fbq("init", pixelId);
     win.fbq("track", "PageView");
   }
@@ -105,6 +107,7 @@ export function AnalyticsConsent() {
 
   useEffect(() => {
     if (stored) enableOptionalMeasurement(stored);
+    if(stored?.analytics)rememberCampaign();else clearCampaign();
   }, [stored]);
 
   useEffect(() => {

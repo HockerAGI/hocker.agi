@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { leadReceiver } from "@/lib/lead-config";
 
 export const runtime = "nodejs";
 
@@ -14,7 +15,7 @@ function isEmail(value: string) {
 }
 
 function isPhone(value: string) {
-  return /^[+\d\s().-]{8,24}$/.test(value);
+  return /^\+?[\d\s().-]{8,24}$/.test(value) && /^\d{8,15}$/.test(value.replace(/\D/g,""));
 }
 
 function sameOrigin(request: Request) {
@@ -49,7 +50,9 @@ export async function POST(request: Request) {
     if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) {
       return NextResponse.json({ ok: false, error: "Solicitud demasiado grande." }, { status: 413 });
     }
-    body = JSON.parse(raw) as Record<string, unknown>;
+    const parsed:unknown=JSON.parse(raw);
+    if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))throw new Error("Invalid JSON object");
+    body=parsed as Record<string,unknown>;
   } catch {
     return NextResponse.json({ ok: false, error: "Solicitud inválida." }, { status: 400 });
   }
@@ -63,7 +66,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "No fue posible validar el formulario." }, { status: 400 });
   }
 
+  const requestId=clean(body.requestId,64);
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestId))return NextResponse.json({ok:false,error:"Solicitud inválida."},{status:422});
   const lead = {
+    requestId,
     name: clean(body.name, 100),
     company: clean(body.company, 120),
     email: clean(body.email, 180).toLowerCase(),
@@ -71,7 +77,7 @@ export async function POST(request: Request) {
     need: clean(body.need, 160),
     budget: clean(body.budget, 80),
     message: clean(body.message, MAX_FIELD_LENGTH),
-    source: clean(body.source, 180),
+    source: /^\/[a-zA-Z0-9/_-]*$/.test(clean(body.source,180))?clean(body.source,180):"",
     utmSource: clean(body.utmSource, 120),
     utmMedium: clean(body.utmMedium, 120),
     utmCampaign: clean(body.utmCampaign, 160),
@@ -91,8 +97,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Agrega un correo o teléfono válido." }, { status: 422 });
   }
 
-  const webhookUrl = process.env.LEADS_WEBHOOK_URL;
-  if (!webhookUrl) {
+  const receiver=leadReceiver();
+  if (!receiver) {
     console.error("Lead capture is not configured");
     return NextResponse.json(
       { ok: false, captured: false, error: "No se pudo registrar la solicitud. Continúa por WhatsApp o correo." },
@@ -101,20 +107,20 @@ export async function POST(request: Request) {
   }
 
   try {
-    const response = await fetch(webhookUrl, {
+    const response = await fetch(receiver.url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        ...(process.env.LEADS_WEBHOOK_TOKEN
-          ? { Authorization: `Bearer ${process.env.LEADS_WEBHOOK_TOKEN}` }
-          : {}),
+        Authorization: `Bearer ${receiver.token}`,
+        "Idempotency-Key":requestId,
       },
       body: JSON.stringify({ event: "lead.created", lead }),
       cache: "no-store",
       signal: AbortSignal.timeout(8000),
     });
 
-    if (!response.ok) {
+    const receipt=await response.json().catch(()=>null) as {accepted?:boolean;requestId?:string}|null;
+    if (!response.ok||receipt?.accepted!==true||receipt.requestId!==requestId) {
       console.error("Lead webhook rejected request", response.status);
       return NextResponse.json(
         { ok: false, captured: false, error: "No se pudo registrar la solicitud. Continúa por WhatsApp o correo." },
@@ -124,7 +130,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true, captured: true });
   } catch (error) {
-    console.error("Lead webhook failed", error);
+    console.error("Lead webhook failed", error instanceof Error ? error.name : "unknown");
     return NextResponse.json(
       { ok: false, captured: false, error: "No se pudo registrar la solicitud. Continúa por WhatsApp o correo." },
       { status: 502 },

@@ -3,14 +3,17 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const contact = readFileSync("src/app/contacto/page.tsx", "utf8");
+const panel = readFileSync("src/components/conversion/contact-panel.tsx", "utf8");
+const config = readFileSync("src/lib/lead-config.ts", "utf8");
 const leads = readFileSync("src/components/lead-form.tsx", "utf8");
 const cases = readFileSync("src/app/casos/page.tsx", "utf8");
 const ecosystem = readFileSync("src/app/ecosistema/page.tsx", "utf8");
 
 test("contact page exposes direct contact when webhook delivery is absent", () => {
-  assert.match(contact, /captureConfigured=Boolean\(process\.env\.LEADS_WEBHOOK_URL\)/);
-  assert.match(contact, /captureConfigured\?<LeadForm\/>:/);
-  assert.match(contact, /PUBLIC_SITE\.whatsapp/);
+  assert.match(config, /LEADS_WEBHOOK_URL/);
+  assert.match(panel, /Boolean\(leadReceiver\(\)\)/);
+  assert.match(panel, /configured\?<LeadForm initialNeed=\{need\} initialBudget=\{budget\} initialStage=\{stage\}\/>:/);
+  assert.match(panel, /PUBLIC_SITE\.whatsapp/);
   assert.match(contact, /mailto:\$\{PUBLIC_SITE\.email\}/);
   assert.match(contact, /Cuéntanos qué quieres crear, mejorar o automatizar/);
 });

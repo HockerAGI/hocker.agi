@@ -44,5 +44,25 @@ for(const [route,asset] of [["/portafolio","og-portafolio.png"],["/portafolio/ec
  const html=await assertPage(route,"og:image");
  assert.ok(html.includes("/social/"+asset));
 }
+for(const slug of ["marketing-digital","publicidad-digital","desarrollo-web","desarrollo-software","ia-automatizacion","ecommerce","branding","consultoria"]){
+ const html=await assertPage("/soluciones/"+slug,"Solicitar diagnóstico");
+ assert.ok(html.includes("servicio="));assert.ok(html.includes("/soluciones/"+slug));
+}
+const contact=await assertPage("/contacto?servicio=automation&etapa=growth&inversion=mid","IA aplicada y automatización");
+assert.match(contact,/Negocio en crecimiento/);
+const contactHome=await assertPage("/","Diagnóstico inicial");
+if(process.env.LEADS_CAPTURE_ENABLED!=="true"){
+ assert.ok(!contact.includes('action="/api/leads"'));
+ assert.ok(!contactHome.includes('action="/api/leads"'));
+ assert.match(contact,/Escribir por WhatsApp/);
+}
+for(const route of ["/legal/privacy","/legal/terms"]){
+ const html=await assertPage(route,"LEGAL");
+ assert.equal((html.match(/<main(?:\s|>)/g)||[]).length,1);
+}
+for(const body of ["null","[]","42"]){
+ const response=await fetch(baseUrl+"/api/leads",{method:"POST",headers:{"content-type":"application/json"},body});
+ assert.equal(response.status,400,"Invalid JSON shape should be rejected");
+}
 await assertMetaVerification();
 console.log("Production smoke checks passed for HOCKER TRIAD routes, redirects, truth, brand assets, and Meta domain verification.");

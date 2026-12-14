@@ -11,12 +11,12 @@ export function HomeHero() {
             Ideas que funcionan. <span>Sistemas que evolucionan.</span>
           </h1>
           <p className="h-lead">
-            Diseñamos campañas de marketing, desarrollamos software y conectamos procesos con IA y automatización para empresas que quieren crecer.
+            Diseñamos campañas de marketing, desarrollamos software y conectamos procesos con IA y automatización para convertir los objetivos de tu empresa en soluciones concretas.
           </p>
           <p className="hero-context">Marketing <span aria-hidden="true">·</span> Software <span aria-hidden="true">·</span> IA y automatización</p>
           <div className="actions">
             <ButtonLink href="/contacto" eventName="contact_started" eventParams={{ funnel: "corporate", origin: "hero" }}>
-              Hablemos de tu proyecto
+              Solicitar diagnóstico
             </ButtonLink>
             <ButtonLink href="#objetivos" variant="secondary" eventName="hero_solution_click" eventParams={{ funnel: "corporate" }}>
               Explorar soluciones

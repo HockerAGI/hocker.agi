@@ -1,0 +1,36 @@
+name: Browser QA
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: browser-qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --include=optional --no-audit --no-fund
+      - run: npm run build
+      - name: Install isolated browser QA tools
+        run: |
+          npm install --prefix /tmp/hocker-browser-qa --no-audit --no-fund --save-exact playwright@1.56.1 axe-core@4.10.3
+          /tmp/hocker-browser-qa/node_modules/.bin/playwright install --with-deps chromium
+      - name: Browser interactions, responsive layout, links and accessibility
+        shell: bash
+        run: |
+          npm run start -- -p 3100 > /tmp/hocker-browser-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:3100/ >/dev/null && break; sleep 1; done
+          BASE_URL=http://127.0.0.1:3100 node scripts/qa-browser.mjs

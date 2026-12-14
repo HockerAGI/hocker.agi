@@ -1,14 +1,11 @@
+import {pageMetadata} from "@/lib/seo/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CaseCover } from "@/components/portfolio/case-cover";
 import { publicPortfolioCases } from "@/lib/asset-availability";
 import { publicStatusLabel } from "@/lib/public-status";
 
-export const metadata: Metadata = {
-  title: "Casos y evidencia",
-  description: "Capacidades y trabajo explicados por problema, contribución y evidencia.",
-  alternates: { canonical: "/casos" }
-};
+export const metadata: Metadata = pageMetadata("Casos y evidencia","Capacidades y trabajo explicados por problema, contribución y evidencia.","/casos");
 
 export default function Page() {
   return (
