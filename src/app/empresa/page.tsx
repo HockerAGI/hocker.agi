@@ -1,12 +1,9 @@
+import {pageMetadata} from "@/lib/seo/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FounderBridge } from "@/components/portfolio/founder-bridge";
 
-export const metadata: Metadata = {
-  title: "Empresa",
-  description: "Hocker AGI Technologies: marca y ecosistema de estrategia, producto, IA, automatización, marketing y software.",
-  alternates: { canonical: "/empresa" }
-};
+export const metadata: Metadata = pageMetadata("Empresa","Hocker AGI Technologies: marca y ecosistema de estrategia, producto, IA, automatización, marketing y software.","/empresa");
 
 export default function Page() {
   return (

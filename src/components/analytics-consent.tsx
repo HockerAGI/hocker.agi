@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import {rememberCampaign,clearCampaign} from "@/lib/analytics/attribution";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "hocker.consent.v2";
@@ -106,6 +107,7 @@ export function AnalyticsConsent() {
 
   useEffect(() => {
     if (stored) enableOptionalMeasurement(stored);
+    if(stored?.analytics)rememberCampaign();else clearCampaign();
   }, [stored]);
 
   useEffect(() => {
