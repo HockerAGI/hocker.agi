@@ -11,7 +11,7 @@ test("approved editorial WebP assets match dimensions and delivery budget",async
 });
 test("private evidence is filtered on the server before serialization",()=>{
  assert.match(read("src/lib/asset-availability.ts"),/EVIDENCE\.filter\(item=>item\.visibility==="PUBLIC"\)/);
- assert.match(read("src/app/portafolio/page.tsx"),/evidence=\{publicEvidence\(\)\}/);
+ assert.match(read("src/app/portafolio/page.tsx"),/evidence=\{publicEvidence\(\)\.map/);
  assert.doesNotMatch(read("src/components/evidence/evidence-wall.tsx"),/import\s*\{[^}]*\bEVIDENCE\b/);
 });
 test("editorial compositions have explicit non-operational context",()=>{

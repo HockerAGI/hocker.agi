@@ -164,3 +164,27 @@
 .service-faq details{margin:.75rem 0;padding:1rem;border:1px solid var(--h-border);border-radius:var(--h-radius-md)}.service-faq summary{min-height:44px;cursor:pointer;font-weight:600}.service-faq details p{line-height:1.6}
 .territory .text-link{display:inline-flex;min-height:44px;align-items:center;margin-right:1rem}
 @media(max-width:640px){.diagnostic-options{grid-template-columns:minmax(0,1fr)}}
+
+/* Release QA: clear surface boundaries and interactive states. */
+.skip-link{position:fixed;top:8px;left:12px;z-index:110;padding:12px 18px;background:#f4f7fb;color:#10131a;border:2px solid #185e9d;border-radius:8px;transform:translateY(-180%)}.skip-link:focus{transform:translateY(0)}
+html{scroll-padding-top:96px}.territory[id],#objetivos,#trabajo,#prueba{scroll-margin-top:12px}
+.desktop-nav a[aria-current],.mobile-panel a[aria-current]{color:#9ecbff;text-decoration:underline;text-underline-offset:.35rem;font-weight:700}
+.mobile-panel{max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:981px) and (max-width:1200px){.desktop-nav,.site-header .nav-cta{display:none}.triad-mobile-nav{display:block}}
+.section-light .territory,.section-light .route-card{border-color:#a1a9b6}.section-light .territory small,.section-light .h-eyebrow{color:#185e9d}
+.section-light .territory p,.section-light .route-card p,.home-case-feature .h-copy{color:#3f4855}
+.section-light .button-secondary{color:#182331;background:#fff;border-color:#667182}
+.section-light .text-link,.legal-page .text-link{color:#185e9d}
+.section-light :focus-visible,.legal-page :focus-visible{outline-color:#185e9d}
+.section-blue .mission-button{border-color:#b9d5f5;background:#153963;color:#f4f7fb}.section-blue .mission-button[aria-pressed="true"]{background:#f4f7fb;color:#10131a;border-color:#fff}
+.section-blue .specialist-node{background:#142f52;border-color:#8faccc;color:#f4f7fb}
+.section-blue .method-flow>*{color:#f4f7fb}
+.service-directory{list-style:none;padding:0;margin:1rem 0 0}.service-directory li{border-top:1px solid var(--h-border);padding:.75rem 0}.service-directory li:last-child{padding-bottom:0}.service-directory li p{margin:.15rem 0 .5rem}
+.service-directory .text-link,.intent-recommendation .text-link{min-height:44px;text-decoration:underline;text-underline-offset:.25rem}
+.intent-recommendation{margin:.8rem 0;padding-top:.5rem;border-top:1px solid #a5aebd}.intent-recommendation p{font-size:.93rem;margin:.25rem 0 .65rem}
+.evidence-close-text{display:none}.evidence-card[open] .evidence-close-text{display:inline}.evidence-card[open] .evidence-open-text{display:none}
+.diagnostic-review{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:.65rem 1rem}.diagnostic-review dt{color:#bdcadb}.diagnostic-review dd{margin:0;font-weight:650}
+.diagnostic-panel .button:disabled{opacity:1;color:#acb7c8;background:#283243;border-color:#596477;transform:none}
+.privacy-modal{max-height:calc(100dvh - 40px);overflow-y:auto}
+.footer-links a{overflow-wrap:anywhere}.route-card,.territory,.intent-result,.contact-layout>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:440px){.diagnostic-review{grid-template-columns:1fr;gap:.25rem}.diagnostic-review dd{margin-bottom:.6rem}}

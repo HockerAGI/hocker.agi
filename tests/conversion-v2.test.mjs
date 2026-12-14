@@ -29,7 +29,7 @@ test("analytics obeys consent and excludes contact data from vendor events",()=>
 });
 test("legal pages have a single main landmark through site shell",()=>{
  for(const name of ["privacy","terms"])assert.doesNotMatch(read("src/app/legal/"+name+"/page.tsx"),/<main\b/);
- assert.match(read("src/components/site-shell.tsx"),/<main>/);
+ assert.match(read("src/components/site-shell.tsx"),/<main id="main-content"/);
 });
 test("diagnostic context is enumerated, not arbitrary query text",()=>{
  assert.match(read("src/lib/contact-context.ts"),/Object\.prototype\.hasOwnProperty\.call/);
